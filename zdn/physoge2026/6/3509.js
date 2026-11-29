@@ -64,8 +64,7 @@
 				// график
 				ct.lineWidth = 2;
 				let pts = [[0, 0], [t1, vmax], [t2, vmax], [t3, 0]];
-				for (let i = 0; i < pts.length - 1; i++)
-					ct.drawLine(px(pts[i][0]), py(pts[i][1]), px(pts[i + 1][0]), py(pts[i + 1][1]));
+				ct.drawPolyline(pts.map(p => px(p[0])), pts.map(p => py(p[1])));
 				ct.lineWidth = 1;
 				// подписи осей
 				ct.textAlign = 'left';
