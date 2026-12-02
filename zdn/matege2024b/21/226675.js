@@ -153,7 +153,7 @@
         let bv = distance(positionB, positionV);
 
         genAssert([ab, av, vg, ga].every(x => x > 0), 'Все расстояния должны быть положительными');
-        genAssert(new Set([ab, av, vg, ga]).size == 4, 'Данные расстояния должны быть попарно различны');
+        genAssert(![ab, av, vg, ga].hasDubl(), 'Данные расстояния должны быть попарно различны');
 
         // задача должна иметь единственный ответ: перебираем все конфигурации
         let configurations = allConfigurations([ab, av, vg, ga]);
