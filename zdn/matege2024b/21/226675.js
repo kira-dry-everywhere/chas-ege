@@ -45,15 +45,13 @@
                 if (!ok) {
                     continue;
                 }
-                for (let a = 0; a < 4; a++) {
-                    for (let b = a + 1; b < 4; b++) {
-                        let sum = 0;
-                        for (let t = a; t < b; t++) {
-                            sum += arcs[t];
-                        }
-                        answers[order[a] + order[b]] = Math.min(sum, total - sum);
-                        answers[order[b] + order[a]] = Math.min(sum, total - sum);
+                for (let [first, second] of order.generatePairs()) {
+                    let sum = 0;
+                    for (let t = index[first]; t < index[second]; t++) {
+                        sum += arcs[t];
                     }
+                    answers[first + second] = Math.min(sum, total - sum);
+                    answers[second + first] = Math.min(sum, total - sum);
                 }
                 found.push(answers);
             }
