@@ -129,11 +129,8 @@
         let arcs = [arcAV, arcVB, arcBG, arcGA];
         let total = arcs.sum();
 
-        // позиции: А = 0, В = arcAV, Б = arcAV + arcVB, Г = arcAV + arcVB + arcBG
-        let positionA = 0;
-        let positionV = arcAV;
-        let positionB = arcAV + arcVB;
-        let positionG = arcAV + arcVB + arcBG;
+        // позиции: накопленные суммы дуг, начиная от А
+        let [positionA, positionV, positionB, positionG] = [0].concat(arcs.slice(0, 3)).sumPyram();
 
         function distance(p, q) {
             let direct = Math.abs(p - q);
