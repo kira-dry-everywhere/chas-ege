@@ -13,10 +13,12 @@
             order.forEach((name, i) => {
                 index[name] = i;
             });
-            for (let mask = 0; mask < 16; mask++) {
+            // Все 16 наборов «длинная/короткая дуга» — двоичные строки длины 4
+            // (последний элемент строки — число нулей, здесь он не нужен).
+            for (let choice of generateBinaryMatrix(4)) {
                 // 4 неизвестные дуги и 4 линейных уравнения: решаем перебором
                 // по «длинной» или «короткой» дуге каждого расстояния.
-                let arcs = solveArcs(pairs, distances, index, mask);
+                let arcs = solveArcs(pairs, distances, index, choice);
                 if (!arcs) {
                     continue;
                 }
@@ -60,7 +62,7 @@
     }
 
     // Решение системы из четырёх уравнений на дуги при заданном выборе дуг.
-    function solveArcs(pairs, distances, index, mask) {
+    function solveArcs(pairs, distances, index, choice) {
         let matrix = [];
         for (let i = 0; i < 4; i++) {
             let from = index[pairs[i][0]];
@@ -78,7 +80,7 @@
                     row[t] += 1;
                 }
             }
-            if (mask >> i & 1) {
+            if (choice[i]) {
                 // расстояние мериется по «длинной» дуге: total - direct
                 for (let t = 0; t < 4; t++) {
                     row[t] = 1 - row[t];
