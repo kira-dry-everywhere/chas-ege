@@ -33,10 +33,7 @@
                         from = to;
                         to = tmp;
                     }
-                    let sum = 0;
-                    for (let t = from; t < to; t++) {
-                        sum += arcs[t];
-                    }
+                    let sum = arcs.slice(from, to).sum();
                     if (Math.min(sum, total - sum) != distances[i]) {
                         ok = false;
                         break;
@@ -46,10 +43,7 @@
                     continue;
                 }
                 for (let [first, second] of order.generatePairs()) {
-                    let sum = 0;
-                    for (let t = index[first]; t < index[second]; t++) {
-                        sum += arcs[t];
-                    }
+                    let sum = arcs.slice(index[first], index[second]).sum();
                     answers[first + second] = Math.min(sum, total - sum);
                     answers[second + first] = Math.min(sum, total - sum);
                 }
