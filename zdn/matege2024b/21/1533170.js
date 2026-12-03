@@ -9,9 +9,10 @@
 		let speedRatio = rand + 2;
 
 		// Доля Медведя: k^2 / (k^2 + 1), где k — во сколько раз он быстрее.
-		let denominator = speedRatio * speedRatio + 1;
+		let bearParts = speedRatio.sqr();
+		let denominator = bearParts + 1;
 		let cookiesCount = sl(4 * denominator, 30 * denominator, denominator);
-		let bearCookies = cookiesCount * speedRatio * speedRatio / denominator;
+		let bearCookies = cookiesCount * bearParts / denominator;
 
 		NAtask.setTask({
 			text: 'Маша и Медведь съели ' + chislitlx(cookiesCount, 'печенье', 'v$') +
