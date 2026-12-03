@@ -10,8 +10,9 @@
 		let porchNumber = sl(5, 12);
 		let floorsTotal = sl(5, 12);
 		let flatsPerFloor = sl(2, 6);
-		let flatNumber = sl((porchNumber - 1) * floorsTotal * flatsPerFloor + 1,
-			porchNumber * floorsTotal * flatsPerFloor);
+		let flatsPerPorch = floorsTotal * flatsPerFloor;
+		let flatsBeforePorch = (porchNumber - 1) * flatsPerPorch;
+		let flatNumber = sl(flatsBeforePorch + 1, flatsBeforePorch + flatsPerPorch);
 
 		// число квартир на этаже должно определяться однозначно
 		let variants = 0;
@@ -21,7 +22,7 @@
 				variants++;
 		genAssert(variants === 1, 'число квартир на этаже должно определяться однозначно');
 
-		let floorNumber = Math.ceil((flatNumber - (porchNumber - 1) * floorsTotal * flatsPerFloor) / flatsPerFloor);
+		let floorNumber = Math.ceil((flatNumber - flatsBeforePorch) / flatsPerFloor);
 		let floorStems = ['пяти', 'шести', 'семи', 'восьми', 'девяти', 'десяти', 'одиннадцати', 'двенадцати'];
 
 		NAtask.setTask({
