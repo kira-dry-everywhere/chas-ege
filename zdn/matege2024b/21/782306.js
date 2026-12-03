@@ -17,9 +17,7 @@
 			else
 				chunks[chunks.length - 1] = chunks[chunks.length - 1] * 10 + marks[t];
 		}
-		let product = 1;
-		for (let i = 0; i < chunks.length; i++)
-			product *= chunks[i];
+		let product = chunks.production();
 		genAssert(product >= 100 && product <= 9999, 'произведение должно быть четырёхзначным');
 
 		// единственность: при таком произведении итоговая отметка одна
@@ -39,9 +37,7 @@
 					else
 						chunks2[chunks2.length - 1] = chunks2[chunks2.length - 1] * 10 + seq[t];
 				}
-				let product2 = 1;
-				for (let i = 0; i < chunks2.length; i++)
-					product2 *= chunks2[i];
+				let product2 = chunks2.production();
 				if (product2 === product)
 					grades.add(Math.round(sum / marksCount));
 			}
