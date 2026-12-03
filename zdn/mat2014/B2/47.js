@@ -15,7 +15,7 @@
 		// а угаданный вес с ответом 2 подходил один раз из ~2000 и не укладывался в 10000 попыток
 		var vozves = tabletki * (vestab / 100) * protsent / doza;
 		genAssert(vozves >= 3 && vozves <= 6 && (2 * vozves).isAlmostInteger(), 'Вес ребёнка — от 3 до 6 кг с шагом 0,5');
-		vozves = (2 * vozves).round() / 2;
+		vozves = vozves.okrugldo(0.5);
 		var otwet = (vozves * doza) / ((vestab / 100) * protsent);
 		// isAlmostInteger, а не isZ: 4,5·1/(0,15·6) в double — 5,000000000000001, и isZ
 		// отбрасывал 24 годных набора из 227
