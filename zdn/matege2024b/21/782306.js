@@ -42,7 +42,7 @@
 					grades.add(Math.round(sum / marksCount));
 			}
 		}
-		let marksSum = marks[0] + marks[1] + marks[2] + marks[3] + marks[4];
+		let marksSum = marks.sum();
 		let answer = Math.round(marksSum / marksCount);
 		genAssert(grades.size === 1 && grades.has(answer), 'итоговая отметка должна определяться однозначно');
 
