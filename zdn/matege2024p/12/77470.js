@@ -30,7 +30,7 @@
 			authors: ['Алендарь Сергей'],
 			forbidMinY: !!forbidMinY,
 			forbidMaxY: !!forbidMaxY,
-			preference: [...preference1, ...preference2],
+			preference: [preference1, preference2],
 		});
 	}, 10000);
 })();
