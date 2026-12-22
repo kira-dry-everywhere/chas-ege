@@ -56,8 +56,7 @@
 
 			//верхний эллипс
 
-			ctx.drawEllipse(100, 10, 150, 30, 0, 0, Math.PI);
-			ctx.drawEllipse(100, 10, 150, 30, 0, Math.PI, 2 * Math.PI);
+			ctx.drawEllipse(100, 10, 150, 30);
 
 			//нижний эллипс
 
