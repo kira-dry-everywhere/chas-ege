@@ -25,7 +25,7 @@
         let expr2 = coef2A + '\\vec{'+vectorsName[0]+'} - ' + coef2B + '\\vec{'+vectorsName[1]+'}';
 
         NAtask.setTask({
-            text: ('Даны векторы $\\vec{'+vectorsName[0]+'}(' + coord.slice(0, 2).join(';') + ')$ и $\\vec{'+vectorsName[1]+'}(' + coord.slice(2, 4).join(';') +
+            text: ('Даны векторы $\\vec{'+vectorsName[0]+'}(' + vectA.toArray().join(';') + ')$ и $\\vec{'+vectorsName[1]+'}(' + vectB.toArray().join(';') +
                 ')$. Найдите скалярное произведение векторов $' + expr1 + '$ и $' + expr2 + '$.').plusminus(),
             answers: math.dot(AplusB, AminusB),
             analys: ('$' + expr1 + ' = \\{' + AplusB.valueOf().join(',') + '\\} $<br>' +
