@@ -73,7 +73,7 @@
 			ctx.translate(0, 80);
 			ctx.setLineDash([4, 5]);
 			ctx.strokeStyle = om.primaryBrandColors.iz();
-			ctx.drawArc(100, 80, 150, 0, 2 * Math.PI);
+			ctx.drawCircle(100, 80, 150);
 			ctx.drawEllipse(100, 80, 150, 30, 0, 0, 2 * Math.PI);
 
 		};
