@@ -56,7 +56,6 @@
 			width: 540,
 			height: 480,
 			paint: function (ct) {
-				let labelDistance = 14;
 				let labels = profile.map(function (p, i) {
 					let q = profile[(i + 1) % profile.length];
 					return {
@@ -64,13 +63,12 @@
 						to: [q[0], 0, q[1]],
 						text: Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]),
 						direction: [q[1] - p[1], q[0] - p[0]],
-						distance: labelDistance,
 					};
 				});
 				// Подписываем также глубину у верхней правой вершины профиля.
 				let corner = profile.reduce((best, p) =>
 					p[0] > best[0] || p[0] === best[0] && p[1] > best[1] ? p : best);
-				labels.push({ from: [corner[0], 0, corner[1]], to: [corner[0], depth, corner[1]], text: depth, direction: [0, -1], distance: labelDistance });
+				labels.push({ from: [corner[0], 0, corner[1]], to: [corner[0], depth, corner[1]], text: depth, direction: [0, -1] });
 				ct.drawRectilinearSolid(detail, { labels: labels, font: '18px liberation_sans', padding: 40 });
 			},
 		});
