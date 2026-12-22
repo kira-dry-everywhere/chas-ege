@@ -21,13 +21,15 @@
         let AplusB = math.add(c1vectA, c1vectB);
         let AminusB = math.add(c2vectA, c2vectB);
 
+        let expr1 = coef1A + '\\vec{'+vectorsName[0]+'} + ' + coef1B + '\\vec{'+vectorsName[1]+'}';
+        let expr2 = coef2A + '\\vec{'+vectorsName[0]+'} - ' + coef2B + '\\vec{'+vectorsName[1]+'}';
+
         NAtask.setTask({
             text: ('Даны векторы $\\vec{'+vectorsName[0]+'}(' + coord.slice(0, 2).join(';') + ')$ и $\\vec{'+vectorsName[1]+'}(' + coord.slice(2, 4).join(';') +
-                ')$. Найдите скалярное произведение векторов $' + coef1A + '\\vec{'+vectorsName[0]+'} + ' + coef1B + '\\vec{'+vectorsName[1]+'}$ и $' + coef2A +
-                '\\vec{'+vectorsName[0]+'} - ' + coef2B + '\\vec{'+vectorsName[1]+'}$.').plusminus(),
+                ')$. Найдите скалярное произведение векторов $' + expr1 + '$ и $' + expr2 + '$.').plusminus(),
             answers: math.dot(AplusB, AminusB),
-            analys: ('$' + coef1A + '\\vec{'+vectorsName[0]+'} + ' + coef1B + '\\vec{'+vectorsName[1]+'} = \\{' + AplusB.valueOf().join(',') + '\\} $<br>' +
-                '$' + coef2A + '\\vec{'+vectorsName[0]+'} - ' + coef2B + '\\vec{'+vectorsName[1]+'} = \\{' + AminusB.valueOf().join(',') + '\\}$').plusminus(),
+            analys: ('$' + expr1 + ' = \\{' + AplusB.valueOf().join(',') + '\\} $<br>' +
+                '$' + expr2 + ' = \\{' + AminusB.valueOf().join(',') + '\\}$').plusminus(),
         });
     }, 1000);
     NAtask.modifiers.allDecimalsToStandard();
