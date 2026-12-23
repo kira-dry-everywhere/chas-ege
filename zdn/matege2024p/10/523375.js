@@ -8,7 +8,7 @@
 	const min = Math.ceil(20 / step);
 	const max = Math.floor(Math.min(200, (22 - n) * denominator / (2 * x)) / step);
 	genAssert(min <= max);
-	let s = step * sl(min, max);
+	let s = sl(min * step, max * step, step);
 	let duration = n + 2 * s * x / denominator;
 	let a = sl(1, Math.min(14, 23 - duration));
 	let b = a + duration;
