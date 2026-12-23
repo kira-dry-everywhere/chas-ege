@@ -6,7 +6,7 @@
 		let preference2 = ['maximum', 'minimum'];
 		let rand1 = getSelectedPreferenceFromList(key, preference1);
 		let rand2 = getSelectedPreferenceFromList(key, preference2);
-		let arr2 = ['sin', 'cos'][rand1];
+		let arr2 = preference1[rand1];
 		let [forbidMinY, forbidMaxY] = [1 - rand2, rand2];
 
 
