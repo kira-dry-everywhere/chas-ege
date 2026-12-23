@@ -30,9 +30,8 @@
 			ctx.lineWidth = om.primaryLineWidth;
 			ctx.strokeStyle = om.secondaryBrandColors.iz();
 
-			ctx.beginPath();
-			ctx.arc(200, 200, 180, 0, 2 * Math.PI);
-			ctx.stroke();
+			let circle = new Circle(new Point(200, 200), 180);
+			circle.drawOnto(ctx);
 			
 			ctx.strokeStyle = om.primaryBrandColors.iz();
 
@@ -41,7 +40,7 @@
 			ctx.drawLine(310, 340, 370, 140);
 			ctx.drawLine(50, 98, 370, 140);
 
-			ctx.drawFilledCircle(200, 200, 2);
+			ctx.drawFilledCircle(circle.pc.x, circle.pc.y, 2);
 
 			ctx.font = "23px liberation_sans";
 			ctx.fillText(vertices[0], 40, 98 - 10);
