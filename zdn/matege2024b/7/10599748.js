@@ -20,6 +20,7 @@
 	let names = income.map((_, i) => om.months[(start + i) % om.months.length]);
 	let rows = income.map((value, i) => [names[i].toZagl(), value, expense[i]]);
 	let previous = (values, i) => values[i] - values[i - 1];
+	let profitMinMatches = i => profit[i] === profit.slice(1).minE();
 	let options = {
 		incomeMax: ['наибольший доход среди четырёх перечисленных месяцев', i => income[i] === income.slice(1).maxE()],
 		incomeUp: ['доход выше, чем в предыдущем месяце', i => previous(income, i) > 0],
@@ -30,8 +31,8 @@
 		expenseUp: ['расход выше, чем в предыдущем месяце', i => previous(expense, i) > 0],
 		expenseDown: ['расход ниже, чем в предыдущем месяце', i => previous(expense, i) < 0],
 		profitMax: ['наибольшая разность дохода и расхода', i => profit[i] === profit.slice(1).maxE()],
-		profitMin: ['наименьшая разность дохода и расхода', i => profit[i] === profit.slice(1).minE()],
-		lossMax: ['наибольшая разность расхода и дохода', i => profit[i] === profit.slice(1).minE()],
+		profitMin: ['наименьшая разность дохода и расхода', profitMinMatches],
+		lossMax: ['наибольшая разность расхода и дохода', profitMinMatches],
 		loss: ['расход больше дохода', i => profit[i] < 0],
 		equal: ['доход равен расходу', i => profit[i] === 0],
 	};
