@@ -21,17 +21,17 @@
 	let rows = income.map((value, i) => [names[i].toZagl(), value, expense[i]]);
 	let previous = (values, i) => values[i] - values[i - 1];
 	let options = {
-		incomeMax: ['наибольший доход среди четырёх перечисленных месяцев', i => income[i] === Math.max(...income.slice(1))],
+		incomeMax: ['наибольший доход среди четырёх перечисленных месяцев', i => income[i] === income.slice(1).maxE()],
 		incomeUp: ['доход выше, чем в предыдущем месяце', i => previous(income, i) > 0],
 		incomeDown: ['доход ниже, чем в предыдущем месяце', i => previous(income, i) < 0],
-		drop: ['наибольшее снижение дохода относительно предыдущего месяца', i => previous(income, i) === Math.min(...[1, 2, 3, 4].map(j => previous(income, j)))],
-		expenseMax: ['наибольший расход среди четырёх перечисленных месяцев', i => expense[i] === Math.max(...expense.slice(1))],
-		expenseMin: ['наименьший расход среди четырёх перечисленных месяцев', i => expense[i] === Math.min(...expense.slice(1))],
+		drop: ['наибольшее снижение дохода относительно предыдущего месяца', i => previous(income, i) === [1, 2, 3, 4].map(j => previous(income, j)).minE()],
+		expenseMax: ['наибольший расход среди четырёх перечисленных месяцев', i => expense[i] === expense.slice(1).maxE()],
+		expenseMin: ['наименьший расход среди четырёх перечисленных месяцев', i => expense[i] === expense.slice(1).minE()],
 		expenseUp: ['расход выше, чем в предыдущем месяце', i => previous(expense, i) > 0],
 		expenseDown: ['расход ниже, чем в предыдущем месяце', i => previous(expense, i) < 0],
-		profitMax: ['наибольшая разность дохода и расхода', i => profit[i] === Math.max(...profit.slice(1))],
-		profitMin: ['наименьшая разность дохода и расхода', i => profit[i] === Math.min(...profit.slice(1))],
-		lossMax: ['наибольшая разность расхода и дохода', i => profit[i] === Math.min(...profit.slice(1))],
+		profitMax: ['наибольшая разность дохода и расхода', i => profit[i] === profit.slice(1).maxE()],
+		profitMin: ['наименьшая разность дохода и расхода', i => profit[i] === profit.slice(1).minE()],
+		lossMax: ['наибольшая разность расхода и дохода', i => profit[i] === profit.slice(1).minE()],
 		loss: ['расход больше дохода', i => profit[i] < 0],
 		equal: ['доход равен расходу', i => profit[i] === 0],
 	};
