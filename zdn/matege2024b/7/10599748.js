@@ -16,9 +16,8 @@
 	let shift = sl(-30, 30, 5);
 	let [income, expense] = data[variant].map(row => row.map(value => factor * value + shift));
 	let profit = income.map((value, i) => value - expense[i]);
-	let months = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
-	let start = sl(0, 11);
-	let names = income.map((_, i) => months[(start + i) % 12]);
+	let start = sl(0, om.months.length - 1);
+	let names = income.map((_, i) => om.months[(start + i) % om.months.length]);
 	let rows = income.map((value, i) => [names[i].toZagl(), value, expense[i]]);
 	let previous = (values, i) => values[i] - values[i - 1];
 	let options = {
