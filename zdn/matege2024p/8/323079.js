@@ -71,7 +71,7 @@
 
 		let answ = primitive.mn_vychisl(rightEnd) - primitive.mn_vychisl(leftEnd);
 
-		genAssertAlmostInteger(answ * 100, 'Ответ не целый');
+		genAssertDecimalPlaces(answ, 2, 'Ответ не целый');
 
 		let paint1 = function(ctx) {
 			let h = 400;
