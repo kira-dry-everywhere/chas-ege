@@ -19,7 +19,7 @@
 
 
 		let vert = ['A', 'B', 'C', 'D', 'E', 'F'];
-		vert = vert.permuteCyclic(sl(0, 5));
+		vert = vert.permuteCyclic(sl(0, vert.length - 1));
 		vert = vert.slice(0, 3);
 		vert = vert.concat(vert.map((elem) => elem + '_1'));
 
