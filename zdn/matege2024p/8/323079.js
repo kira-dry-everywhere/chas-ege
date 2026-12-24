@@ -73,9 +73,8 @@
 
 		genAssertDecimalPlaces(answ, 2, 'Ответ не целый');
 
+		let w = 400, h = 400;
 		let paint1 = function(ctx) {
-			let h = 400;
-			let w = 400;
 			let scale = 20;
 			ctx.drawCoordPlane(w, h, {
 				hor: 1,
@@ -122,8 +121,8 @@
 			preference: preference,
 		});
 		NAtask.modifiers.addCanvasIllustration({
-			width: 400,
-			height: 400,
+			width: w,
+			height: h,
 			paint: paint1,
 		});
 		NAtask.modifiers.allDecimalsToStandard();
