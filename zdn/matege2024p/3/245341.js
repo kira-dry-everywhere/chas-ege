@@ -1,9 +1,8 @@
 (function() {
 	retryWhileError(function() {
-		const answerForms = ['directAnswer', 'scaledAnswer'];
-		const direct = getSelectedPreferenceFromList('245341', answerForms) === 0;
-
 		let key = '245341';
+		const answerForms = ['directAnswer', 'scaledAnswer'];
+		const direct = getSelectedPreferenceFromList(key, answerForms) === 0;
 		let preference = ['volumeOfPyramid', 'volumeOfPrism'];
 		let randQuestion = getSelectedPreferenceFromList(key, preference);
 		let randReverse = sl1();
