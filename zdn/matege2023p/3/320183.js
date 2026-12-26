@@ -21,7 +21,7 @@
 	// Сохраняем порядок случайных выборов для воспроизведения старых вариантов по зерну.
 	const thresholds = [sl(1, n), sl(1, n - 1), sl(1, n - 1), sl(1, n - 1), sl(1, n - 1)];
 	let k = thresholds[comparison < 0 ? 0 : comparison];
-	const defaultComparison = n === k ? 0 : sl(4);
+	const defaultComparison = n === k ? 0 : sl(comparisons.length - 1);
 	let equalMoreLess = comparison < 0 ? defaultComparison : comparison;
 
 	if (event) {
