@@ -46,9 +46,7 @@
 		);
 
 		let paint1 = function(ctx) {
-			let h = 400;
-			let w = 400;
-			ctx.translate(h / 2, w / 2);
+			ctx.translateToCenter();
 			ctx.lineWidth = 2;
 			ctx.strokeStyle = om.secondaryBrandColors[0];
 			ctx.drawFigure(point2DPar, matrixPrism);
