@@ -8,7 +8,7 @@
 		let randReverse = sl1();
 
 		// Многогранник занимает две трети объёма призмы.
-		const area = sl(2, 30) * 3;
+		const area = sl(6, 90, 3);
 		let prism = new RegularPrism({
 			height: sl(10, 100),
 			baseSide: direct && !randQuestion ? Math.sqrt(4 * area / Math.sqrt(3)) : sl(10, 100)*[(3).sqrt(), 1][randQuestion],
