@@ -13,17 +13,10 @@
 	const games = ['два матча', 'три матча', 'четыре матча', 'пять матчей'][n - 2];
 
 	const comparisons = ['equal', 'more', 'less', 'lessOrEqual', 'moreOrEqual'];
-	const selected = (nabor.preferences && nabor.preferences[key]) || [];
 	const events = ['allStarts', 'onlySecondStart', 'atMostOneStart'];
 	const questionTypes = [...comparisons, ...events];
-	let comparison = -1;
-	let event;
-	for (const pref of selected) {
-		if (comparisons.includes(pref))
-			comparison = comparisons.indexOf(pref);
-		if (events.includes(pref))
-			event = pref;
-	}
+	const comparison = getListedPreference(key, comparisons.map((preference, index) => ({preference, preferenceValue: index})), -1);
+	const event = getListedPreference(key, events.map((preference) => ({preference, preferenceValue: preference})), undefined);
 
 	// Сохраняем порядок случайных выборов для воспроизведения старых вариантов по зерну.
 	const thresholds = [sl(1, n), sl(1, n - 1), sl(1, n - 1), sl(1, n - 1), sl(1, n - 1)];
