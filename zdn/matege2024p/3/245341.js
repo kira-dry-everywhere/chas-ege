@@ -47,7 +47,7 @@
 
 		let paint1 = function(ctx) {
 			ctx.translateToCenter();
-			ctx.lineWidth = 2;
+			ctx.lineWidth = om.primaryLineWidth;
 			ctx.strokeStyle = om.secondaryBrandColors[0];
 			ctx.drawFigure(point2DPar, matrixPrism);
 			ctx.font = '26px liberation_sans';
