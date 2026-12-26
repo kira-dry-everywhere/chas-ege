@@ -9,7 +9,7 @@
 		let antiProbability = 1 - probability;
 		let numberOfWin = sl(1, numberOfTarget - 1);
 		let answ = probability.pow(numberOfWin) * antiProbability.pow(numberOfTarget - numberOfWin);
-		genAssertZ1000(answ*[1, 100][Number(numberOfTarget>3)]);
+		genAssertDecimalPlaces(answ, numberOfTarget > 3 ? 5 : 3);
 		
 		let condition = ['последнюю', 'первую', 'вторую', 'третью', 'четвёртую'];
 		condition.splice(numberOfTarget+1,numberOfTarget);
