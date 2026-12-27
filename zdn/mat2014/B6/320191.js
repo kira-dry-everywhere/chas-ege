@@ -29,7 +29,7 @@
 		let num = ['двух', 'трёх', 'четырёх', 'пяти', 'шести', 'семи', 'восьми', 'девяти', 'десяти'];
 
 		// В B5214D и D150cA в запасной аудитории вдвое больше или вдвое меньше участников.
-		const numbersOfPartic = sl(10, 100) * 10;
+		const numbersOfPartic = sl(100, 1000, 10);
 		const regularRooms = numbersOfPlace - 1;
 		const particInOne = sl(Math.ceil(numbersOfPartic / (regularRooms + 2)),
 			Math.floor(numbersOfPartic / (regularRooms + 0.5)));
