@@ -12,7 +12,11 @@
 
 		var a = slKrome([90, 180, 270], 1, 359);
 		var at = '{' + a.ts() + '^\\circ}';
-		var b = [sl(2, 400), sl(2, 400) + sl(1, 9) / 10][rand1].pm();
+		var b = sl(2, 400);
+		if (rand1 == 1) {
+			b += sl(0.1, 0.9, 0.1);
+		}
+		b = b.pm();
 		var c = (2).pow(sl(-2, 4)) * (5).pow(sl(-2, 4)).pm();
 
 		if (rand1 == 0) {
