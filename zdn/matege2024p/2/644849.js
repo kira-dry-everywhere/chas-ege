@@ -23,10 +23,8 @@
 
 		genAssert(!check1.status, 'Вектора A и B пересекаются');
 
-		let coordVect = (V) => [V[2] - V[0], V[3] - V[1]];
-
-		let coordA = coordVect(vectorA);
-		let coordB = coordVect(vectorB);
+		let coordA = vectorA.coordVect();
+		let coordB = vectorB.coordVect();
 
 		genAssert((coordA[0].pow(2) + coordA[1].pow(2)).sqrt() > 3, 'Вектор A слишком маленький');
 		genAssert((coordB[0].pow(2) + coordB[1].pow(2)).sqrt() > 3, 'Вектор B слишком маленький');
