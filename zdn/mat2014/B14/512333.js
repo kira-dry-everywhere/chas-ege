@@ -22,7 +22,7 @@
 		let percentThird = (massFirst * percentFirst + massSecond * percentSecond) / massTrird;
 
 		if (integers)
-			genAssert(percentThird % 1 === 0, 'Процент третьего сплава не целый');
+			genAssertAlmostInteger(percentThird, 'Процент третьего сплава не целый');
 		else
 			genAssertZ1000(percentThird, 'Процент третьего сплава слишком дробный');
 
