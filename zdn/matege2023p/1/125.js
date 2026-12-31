@@ -48,10 +48,10 @@
 		ctx.strokeStyle = om.secondaryBrandColors;
 
 		ctx.lineWidth = 2;
-		ctx.drawArc(0, 0, 180, 0, 2 * Math.PI);
+		circle.drawOnto(ctx);
 		ctx.strokeStyle = om.primaryBrandColors.iz();
 		ctx.drawFigure(points, connectionMatrix);
-		ctx.drawFilledCircle(0, 0, 3);
+		ctx.drawFilledCircle(circle.pc.x, circle.pc.y, 3);
 
 		ctx.scale(1, -1);
 		ctx.font = "20px liberation_sans";
