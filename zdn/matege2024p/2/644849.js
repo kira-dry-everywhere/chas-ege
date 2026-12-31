@@ -26,8 +26,8 @@
 		let coordA = vectorA.coordVect();
 		let coordB = vectorB.coordVect();
 
-		genAssert((coordA[0].pow(2) + coordA[1].pow(2)).sqrt() > 3, 'Вектор A слишком маленький');
-		genAssert((coordB[0].pow(2) + coordB[1].pow(2)).sqrt() > 3, 'Вектор B слишком маленький');
+		genAssert(coordA.veclength() > 3, 'Вектор A слишком маленький');
+		genAssert(coordB.veclength() > 3, 'Вектор B слишком маленький');
 
 		let paint1 = function(ctx) {
 			ctx.translate(-320, 0);
