@@ -53,10 +53,7 @@
 		ctx.drawFigure(points, connectionMatrix);
 		ctx.drawFilledCircle(circle.pc.x, circle.pc.y, 3);
 
-		ctx.scale(1, -1);
-		ctx.font = "20px liberation_sans";
-		ctx.textAlign = "center";
-		points.forEach((elem, i) => ctx.fillText(letters[i], elem.x, -elem.y + ((i % 2) ? 25 : -5)));
+		ctx.signVertices(points, letters, {above: [0, 2, 4], textAlign: 'center'});
 	};
 
 	NAtask.setTask({
