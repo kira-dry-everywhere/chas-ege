@@ -1,10 +1,7 @@
 (function() {
 	let key = "2659101";
 	let preference = ['distance_between_marinas', 'speed_difference','time_difference','speed_of_first','speed_of_second']
-	let variant = getListedPreference(key, preference.map((pref, index) => ({
-		preference: pref,
-		preferenceValue: index
-	})), sl(preference.length - 1));
+	let variant = getSelectedPreferenceFromList(key, preference);
 
 	let b = 0.5, x, a, s;
 	for (; !(b.isZ());) {
