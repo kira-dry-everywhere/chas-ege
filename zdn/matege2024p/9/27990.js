@@ -20,7 +20,7 @@
     genAssertZ1000(mantP);
 
 	if (roundNumbers)
-		genAssertAlmostInteger(mantP*10, 'mantP должно иметь не более 1 знака после запятой');
+		genAssertDecimalPlaces(mantP, 1, 'mantP должно иметь не более 1 знака после запятой');
 
     let expP = c*f + e;
     while(mantP >= 10 && mantP % 10 == 0){
@@ -32,7 +32,7 @@
     genAssertZ1000(mantConst);
 
 	if (roundNumbers)
-		genAssertAlmostInteger(mantConst*10, 'mantConst должно иметь не более 1 знака после запятой');
+		genAssertDecimalPlaces(mantConst, 1, 'mantConst должно иметь не более 1 знака после запятой');
 
     let expConst = c*d + e;
 
