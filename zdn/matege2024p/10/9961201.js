@@ -21,8 +21,8 @@
 	if (integer)
 		genAssertAlmostInteger(answ);
 	//Декор
-	let trains = sklonlxkand(["поезд","состав"]);
-	let train_types=sklonlxkand(["скорый","пассажирский","товарный","почтовый","пожарный","пригородный","грузовой"].iz(2));
+	let trains = sklonlxkand(decor.railwayTrainGeneric);
+	let train_types=sklonlxkand(decor.railwayTrainType.iz(2));
 	let tr=[[train_types[0],trains.iz()],[train_types[1],trains.iz()]];
 	genAssert(tr[0][0].ie+' '+tr[0][1].ie!='скорый состав'&&
 			  tr[0][0].ie+' '+tr[0][1].ie!='пригородный состав'&&
