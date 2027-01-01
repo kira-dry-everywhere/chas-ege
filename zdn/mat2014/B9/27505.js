@@ -31,7 +31,7 @@ retryWhileUndefined(function() {
 	let yk = f(xk);
 	if (yk.abs() > 6 || (xk.isZ() && yk.isZ()) || yk.abs() < 1)
 		return;
-	let k = +(2 * a * xk + b).toFixed(10);
+	let k = (2 * a * xk + b).withoutFalsePrecision();
 	if (!k || !(k * 100).isZ())
 		return;
 
