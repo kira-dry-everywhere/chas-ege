@@ -17,7 +17,7 @@
 			const point = (x, y) => [50 + x * scale, 350 - y * scale];
 			const A = point(0, 0), B = point(a, 0), C = point(a / 2, height);
 			const H = point(a - b * b / a, b * rise / a);
-			ctx.lineWidth = 2;
+			ctx.lineWidth = om.primaryLineWidth;
 			ctx.strokeStyle = om.secondaryBrandColors.iz();
 			ctx.drawLine(...A, ...B);
 			ctx.drawLine(...B, ...C);
