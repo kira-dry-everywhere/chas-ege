@@ -31,7 +31,8 @@ retryWhileUndefined(function() {
 	let yk = f(xk);
 	if (yk.abs() > 6 || (xk.isZ() && yk.isZ()) || yk.abs() < 1)
 		return;
-	let k = (2 * a * xk + b).withoutFalsePrecision();
+	let kRaw = 2 * a * xk + b;
+	let k = kRaw.withoutFalsePrecision();
 	if (!k || !(k * 100).isZ())
 		return;
 
@@ -43,7 +44,7 @@ retryWhileUndefined(function() {
 		return;
 	}
 
-	let d = -xk * (2 * a * xk + b) + yk;
+	let d = -xk * kRaw + yk;
 	let pointsP = intPoints(fp, {
 		minX: -5,
 		maxX: 6,
