@@ -25,8 +25,8 @@
         let the_orderToFind = decor.orderToFind.iz(); // ["найдите","определите","вычислите"]
 
         let paint = function (ctx) {
-            let w = 400;
-            let h = 400;
+            let w = ctx.canvas.width;
+            let h = ctx.canvas.height;
             ctx.strokeRect(10, 10, w - 20, h - 20);
             ctx.translate(w / 2, h / 2 + 30);
             ctx.scale(20, -20);
