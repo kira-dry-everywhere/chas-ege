@@ -32,18 +32,20 @@
             ctx.scale(20, -20);
             ctx.lineWidth = 0.1;
 
-            ctx.fillStyle = om.transparentBrandColors[1];
-            ctx.beginPath();
-            ctx.ellipse(-4, 0, 5, 4.5, 0, 0, 2 * Math.PI);
-            ctx.fill();
-
-            ctx.fillStyle = om.transparentBrandColors[0];
-            ctx.beginPath();
-            ctx.ellipse(4, 0, 5, 4.5, 0, 0, 2 * Math.PI);
-            ctx.fill();
-
-            ctx.drawEllipse(-4, 0, 5, 4.5);
-            ctx.drawEllipse(4, 0, 5, 4.5);
+            let rx = 5, ry = 4.5;
+            let ellipses = [
+                [coordinateA, om.transparentBrandColors[1]],
+                [coordinateB, om.transparentBrandColors[0]],
+            ];
+            for (let [c, color] of ellipses) {
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.ellipse(c[0], c[1], rx, ry, 0, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+            for (let [c] of ellipses) {
+                ctx.drawEllipse(c[0], c[1], rx, ry);
+            }
 
             ctx.fillStyle = "black";
             graph9AmarkCircles(ctx, [coordinateA], coordinateA.length, 0.2);
