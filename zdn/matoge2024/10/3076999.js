@@ -48,10 +48,7 @@
             }
 
             ctx.fillStyle = "black";
-            graph9AmarkCircles(ctx, [coordinateA], coordinateA.length, 0.2);
-            graph9AmarkCircles(ctx, [coordinateB], coordinateB.length, 0.2);
-            graph9AmarkCircles(ctx, [coordinateAAndB], coordinateAAndB.length, 0.2);
-            graph9AmarkCircles(ctx, [coordinateNotAB], coordinateNotAB.length, 0.2);
+            graph9AmarkCircles(ctx, [coordinateA, coordinateB, coordinateAAndB, coordinateNotAB], 4, 0.2);
 
             ctx.font = "14px liberation_sans";
             ctx.scale(1 / 20, -1 / 20);
